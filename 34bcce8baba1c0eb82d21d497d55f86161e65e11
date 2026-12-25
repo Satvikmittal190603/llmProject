@@ -1,0 +1,29 @@
+README.md
+  58628958352dd031 1-60
+docker-compose.yml
+  58628958352dd031 1-67
+infra/keycloak/support-assistant-realm.json
+  58628958352dd031 1-70
+infra/postgres/init/01-create-databases.sh
+  58628958352dd031 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.23",
+  "base_commit_sha": "34bcce8baba1c0eb82d21d497d55f86161e65e11",
+  "prompts": {
+    "58628958352dd031": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4493eff2-3375-4e93-8a7f-e060d59c8674",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 224,
+      "total_deletions": 8,
+      "accepted_lines": 216,
+      "overriden_lines": 0
+    }
+  }
+}
