@@ -1,0 +1,70 @@
+{
+  "realm": "support-assistant",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "customer" },
+      { "name": "agent" },
+      { "name": "administrator" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "support-assistant-app",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"]
+    }
+  ],
+  "users": [
+    {
+      "id": "demo-customer-1",
+      "username": "demo-customer-1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "asha.rao@example.com",
+      "firstName": "Asha",
+      "lastName": "Rao",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }],
+      "realmRoles": ["customer"]
+    },
+    {
+      "id": "demo-customer-2",
+      "username": "demo-customer-2",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "vikram.shah@example.com",
+      "firstName": "Vikram",
+      "lastName": "Shah",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }],
+      "realmRoles": ["customer"]
+    },
+    {
+      "id": "demo-agent-1",
+      "username": "demo-agent-1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "agent1@example.com",
+      "firstName": "Demo",
+      "lastName": "Agent",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }],
+      "realmRoles": ["agent"]
+    },
+    {
+      "id": "demo-admin-1",
+      "username": "demo-admin-1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin1@example.com",
+      "firstName": "Demo",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }],
+      "realmRoles": ["administrator"]
+    }
+  ]
+}
