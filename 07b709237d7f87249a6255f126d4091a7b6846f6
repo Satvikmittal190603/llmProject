@@ -1,0 +1,27 @@
+README.md
+  58628958352dd031 3,8,23,43,49-51
+infra/postgres/init/01-create-databases.sh
+  58628958352dd031 20-24
+docker-compose.yml
+  58628958352dd031 5-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.23",
+  "base_commit_sha": "07b709237d7f87249a6255f126d4091a7b6846f6",
+  "prompts": {
+    "58628958352dd031": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4493eff2-3375-4e93-8a7f-e060d59c8674",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 25,
+      "total_deletions": 12,
+      "accepted_lines": 17,
+      "overriden_lines": 0
+    }
+  }
+}
