@@ -1,10 +1,11 @@
 # AI Customer Support Assistant — Platform
 
-Shared local infrastructure for the three Milestone 1 microservices:
+Shared local infrastructure for the microservices:
 
 - [order-service](https://github.com/Satvikmittal190603/order-service) — customers, orders, order items (port 8081)
 - [returns-service](https://github.com/Satvikmittal190603/returns-service) — return eligibility rules, return requests (port 8082)
 - [refund-service](https://github.com/Satvikmittal190603/refund-service) — refund queue, agent approval, payment processing (port 8083)
+- [knowledge-service](https://github.com/Satvikmittal190603/knowledge-service) — policy document upload/indexing and cited policy Q&A (port 8084)
 
 Each service owns its own database, runs independently, and talks to the others over
 REST (forwarding the customer's own bearer token, never a service account) and Kafka
@@ -19,7 +20,7 @@ REST (forwarding the customer's own bearer token, never a service account) and K
    ```
 
    This brings up:
-   - **Postgres** (`localhost:5432`) — one database per service (`order_db`, `returns_db`, `refund_db`), created by `infra/postgres/init/01-create-databases.sh` on first start.
+   - **Postgres** (`localhost:5432`, `pgvector/pgvector:pg16` — a drop-in image with the pgvector extension available for knowledge-service) — one database per service (`order_db`, `returns_db`, `refund_db`, `knowledge_db`), created by `infra/postgres/init/01-create-databases.sh` on first start.
    - **Redis** (`localhost:6379`) — order-service's read cache.
    - **Kafka** (`localhost:9092`, KRaft mode, no Zookeeper) — `return-events` and `refund-events` topics are auto-created on first publish.
    - **Keycloak** (`localhost:8080`) — realm `support-assistant` seeded from `infra/keycloak/support-assistant-realm.json` with a public client (`support-assistant-app`, password grant enabled for local testing) and four demo users:
@@ -39,11 +40,15 @@ REST (forwarding the customer's own bearer token, never a service account) and K
    docker compose ps
    ```
 
-3. In each service repo, run it with Java 21 (order-service first, since returns-service calls it; then returns-service; then refund-service):
+3. In each service repo, run it with Java 21 (order-service first, since returns-service calls it; then returns-service; then refund-service; knowledge-service has no dependency on the others and can run any time):
 
    ```bash
    JAVA_HOME=<path to a JDK 21> ./mvnw spring-boot:run
    ```
+
+   knowledge-service also needs an `OPENAI_API_KEY` environment variable set before
+   it starts (used for both chat and embeddings) — never commit a real key anywhere
+   in either repo.
 
 4. Get a token for a demo user (password grant, client has no secret):
 
