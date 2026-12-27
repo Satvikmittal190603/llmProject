@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local backups (scripts/backup.sh, docs/restore-runbook.md) ###
+/backups/
