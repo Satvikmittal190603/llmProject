@@ -77,5 +77,12 @@ All three ran clean (0% HTTP error rate) against the real local stack:
   about, not a service defect.
 - `return-flow.js`: verified correct end-to-end (confirmed against returns-service's
   own `return_request` table, not just HTTP 200s — the LLM genuinely called browse
-  -> eligibility -> submit -> confirm in order). Also LLM-latency-bound like the
-  policy-question flow; see the script for exact figures from the last run.
+  -> eligibility -> submit -> confirm in order). 0% HTTP error rate at 5 VUs, but
+  each conversation turn is its own sequential LLM call, and under concurrency those
+  queue up behind each other on a single local Ollama instance: per-turn latency
+  degraded from ~3.5s at 1 VU to avg 12s / p95 33s at 5 VUs, with some iterations
+  not finishing inside the 4-minute window (reported as "interrupted", not errors).
+  That's a real characteristic of serving several concurrent conversations off one
+  local model instance, not a bug in assistant-service's own code — a production
+  deployment would use a model provider that actually parallelizes (OpenAI, or a
+  properly-sized Ollama/vLLM deployment), not a single local CPU instance.
