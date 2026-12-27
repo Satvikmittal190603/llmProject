@@ -1,0 +1,31 @@
+scripts/restore.sh
+  58628958352dd031 1-72
+scripts/test-restore.sh
+  58628958352dd031 1-36
+scripts/backup.sh
+  58628958352dd031 1-42
+docs/restore-runbook.md
+  58628958352dd031 1-172
+.gitignore
+  58628958352dd031 34-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.23",
+  "base_commit_sha": "8905f96d5ac7422e65bd71a081ecaa03900b3ef2",
+  "prompts": {
+    "58628958352dd031": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4493eff2-3375-4e93-8a7f-e060d59c8674",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 749,
+      "total_deletions": 4,
+      "accepted_lines": 745,
+      "overriden_lines": 0
+    }
+  }
+}
