@@ -19,6 +19,7 @@ create_service_db "returns_db" "returns_service" "returns_service"
 create_service_db "refund_db" "refund_service" "refund_service"
 create_service_db "knowledge_db" "knowledge_service" "knowledge_service"
 create_service_db "assistant_db" "assistant_service" "assistant_service"
+create_service_db "audit_db" "audit_service" "audit_service"
 
 # CREATE EXTENSION needs superuser (or explicit pg_create_ext_wo_superuser
 # membership) — knowledge_service, a plain non-superuser owner, gets "permission
