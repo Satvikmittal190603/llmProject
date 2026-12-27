@@ -1,0 +1,23 @@
+load-tests/README.md
+  58628958352dd031 80-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.23",
+  "base_commit_sha": "775b64da1b3758c5d848820c3d2608b6359a50a0",
+  "prompts": {
+    "58628958352dd031": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4493eff2-3375-4e93-8a7f-e060d59c8674",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 9,
+      "total_deletions": 2,
+      "accepted_lines": 9,
+      "overriden_lines": 0
+    }
+  }
+}
