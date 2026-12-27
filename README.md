@@ -63,6 +63,34 @@ REST (forwarding the customer's own bearer token, never a service account) and K
      -d password=password | jq -r .access_token
    ```
 
+## Monitoring (Prometheus + Grafana)
+
+`docker compose up -d` also brings up:
+
+- **Prometheus** (`localhost:9090`) — scrapes `/actuator/prometheus` on each of the 6
+  Spring Boot services (order, returns, refund, knowledge, assistant, audit) every
+  10s. Config: `infra/prometheus/prometheus.yml`. Since the services run on the host
+  (`./mvnw spring-boot:run`) rather than in this compose stack, targets point at
+  `host.docker.internal:<port>`, not `localhost`. Check scrape status at
+  [localhost:9090/targets](http://localhost:9090/targets) — a target only goes "up"
+  once that service is actually running.
+- **Grafana** (`localhost:3000`, login `admin` / `admin`) — pre-provisioned with a
+  Prometheus datasource and one starter dashboard, **"Support Assistant - Service
+  Overview"**, showing per-service request rate, average latency, and 5xx error rate
+  (`infra/grafana/provisioning/`). Nothing to click through on first login — both are
+  wired up automatically.
+
+What's monitored: each service's standard Spring Boot Actuator/Micrometer metrics
+(`http_server_requests_seconds_*`, JVM, process) tagged by `application`, exposed by
+`spring-boot-starter-actuator` + `micrometer-registry-prometheus` and
+`management.endpoints.web.exposure.include: health,prometheus` in each service's
+`application.yml`.
+
+This is local/demo scope only, matching the rest of this compose stack — not a
+cloud-managed deployment. Grafana's `admin`/`admin` default login is fine for that,
+but needs a real secret (and TLS, and Prometheus/Grafana not exposed on `0.0.0.0`)
+before any non-local use.
+
 ## Repos and branches
 
 Each service repo follows the same branching strategy: `feature/<id>` → PR → `release/core-store` → PR → `qa-common` → (after QA sign-off) PR → `main`. This repo follows the same pattern for its own infra changes.
