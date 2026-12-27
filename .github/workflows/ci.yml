@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml syntax
+        run: docker compose config
+
+      - name: Shellcheck init scripts (syntax only)
+        run: |
+          for f in infra/postgres/init/*.sh; do
+            echo "Checking $f"
+            bash -n "$f"
+          done
+
+      - name: Bring up the stack and wait for healthy
+        # ubuntu-latest ships a Docker Compose plugin new enough (v2.17+) to
+        # support --wait, so no need to hand-roll a docker compose ps poll loop.
+        run: docker compose up -d --wait --wait-timeout 180
+
+      - name: Show status (debug aid on failure)
+        if: always()
+        run: docker compose ps
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
