@@ -12,7 +12,51 @@ Each service owns its own database, runs independently, and talks to the others 
 REST (forwarding the customer's own bearer token, never a service account) and Kafka
 (`return-events`, `refund-events`), per their own READMEs.
 
-## Running everything locally
+## Quick start: bring up the whole demo in one command
+
+```bash
+./scripts/demo-up.sh
+```
+
+Starts the shared infra below, then the 6 Spring Boot services in their
+required order, then `customer-chat-web` (`npm run dev`) — each step gated on
+a real health check, not a fixed sleep. Safe to re-run: anything already
+listening on its port (yours, or another session's) is left alone instead of
+double-started. Prints a summary of every URL, port and demo login once
+everything is actually up. `./scripts/demo-up.sh --skip-frontend` skips the
+frontend step if you'd rather run `npm run dev` yourself.
+
+Needs: Docker Desktop (started automatically if it isn't running), a JDK 21
+on the machine (auto-detected via `JAVA_HOME` / `/usr/libexec/java_home -v
+21`, independent of whatever JDK your shell's `JAVA_HOME` currently points
+at), and either `OPENAI_API_KEY` exported or Ollama running locally
+(`ollama serve`, with `llama3.2` and `nomic-embed-text` pulled) — knowledge-
+service and assistant-service fall back to the `local` (Ollama) profile
+automatically when no key is set.
+
+Tear down with `./scripts/demo-down.sh` (stops the 6 services + frontend it
+started, leaves the shared infra containers running — pass `--infra` to stop
+those too, `--infra --volumes` to also wipe their data).
+
+Logs land in `.demo/logs/<service>.log` (gitignored) if anything needs
+debugging — the same thing you'd get from running each service by hand, just
+captured to a file instead of your terminal.
+
+**Why a script instead of Dockerizing all 6 services**: this is local/demo
+scope (see the PRD and the "Monitoring" section below, whose Prometheus
+config already scrapes `host.docker.internal` on the assumption these run on
+the host, not in a container). Every service already runs fine via `./mvnw
+spring-boot:run`; writing, wiring and maintaining 6 multi-stage Dockerfiles
+plus a `docker-compose.apps.yml` would cost more than it buys for a demo
+whose whole point is "one command brings it up" — `mvnw` already is that
+command per service, so `demo-up.sh`'s only job is sequencing the 7 of them
+correctly and proving each one actually came up before starting the next.
+
+## Running everything locally (manual, step-by-step)
+
+The above script automates exactly this sequence — read it if you want to
+understand or debug one step in isolation, or don't want the whole stack at
+once.
 
 1. Start the shared infra from this repo:
 

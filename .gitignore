@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Demo stack (scripts/demo-up.sh / demo-down.sh) ###
+.demo/
