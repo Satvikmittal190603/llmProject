@@ -1,0 +1,23 @@
+README.md
+  e4c18e16903dfa43 3-5,7,14-16,20-25,36,106-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.23",
+  "base_commit_sha": "901730c7f8c3562445ca67114e2c0d7710384d63",
+  "prompts": {
+    "e4c18e16903dfa43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd9730b6-0980-4433-8433-9f8e4a44a7c3",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 42,
+      "total_deletions": 3,
+      "accepted_lines": 42,
+      "overriden_lines": 0
+    }
+  }
+}
