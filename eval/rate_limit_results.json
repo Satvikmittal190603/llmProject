@@ -1,0 +1,34 @@
+{
+  "customer_1_burst_of_5": [
+    [
+      200,
+      null,
+      " Since  the  tool  call  response  indicates  that  the  answer  is  declined  a"
+    ],
+    [
+      200,
+      null,
+      " Since  the  tool  call  response  declined  the  answer ,  I  will  provide  a "
+    ],
+    [
+      429,
+      "{\"status\":429,\"message\":\"Rate limit exceeded. Try again in 19 seconds.\",\"timestamp\":\"2027-01-01T13:06:38.168997Z\"}",
+      ""
+    ],
+    [
+      429,
+      "{\"status\":429,\"message\":\"Rate limit exceeded. Try again in 19 seconds.\",\"timestamp\":\"2027-01-01T13:06:38.169004Z\"}",
+      ""
+    ],
+    [
+      200,
+      null,
+      " Unfortunately ,  I  don 't  have  a  policy  passage  that  addresses  the  que"
+    ]
+  ],
+  "customer_2_unaffected": [
+    200,
+    null,
+    " Unfortunately ,  I  don 't  have  information  on  store  hours .  You  can  co"
+  ]
+}
