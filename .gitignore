@@ -34,3 +34,6 @@ build/
 
 ### Demo stack (scripts/demo-up.sh / demo-down.sh) ###
 .demo/
+
+### Local backups (scripts/backup.sh, docs/restore-runbook.md) ###
+/backups/
