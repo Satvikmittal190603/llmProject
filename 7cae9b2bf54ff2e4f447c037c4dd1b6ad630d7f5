@@ -1,0 +1,42 @@
+.gitignore
+  e4c18e16903dfa43 34-36
+scripts/demo-up.sh
+  e4c18e16903dfa43 1-153,155-221
+scripts/demo-down.sh
+  e4c18e16903dfa43 1-69
+README.md
+  e4c18e16903dfa43 15-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.23",
+  "base_commit_sha": "7cae9b2bf54ff2e4f447c037c4dd1b6ad630d7f5",
+  "prompts": {
+    "58628958352dd031": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4493eff2-3375-4e93-8a7f-e060d59c8674",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 10,
+      "total_deletions": 10,
+      "accepted_lines": 1,
+      "overriden_lines": 3
+    },
+    "e4c18e16903dfa43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd9730b6-0980-4433-8433-9f8e4a44a7c3",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 346,
+      "total_deletions": 9,
+      "accepted_lines": 337,
+      "overriden_lines": 1
+    }
+  }
+}
