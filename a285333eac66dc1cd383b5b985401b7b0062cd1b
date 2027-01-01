@@ -1,0 +1,33 @@
+eval/runner.py
+  e4c18e16903dfa43 1-180
+docs/evaluation-report.md
+  e4c18e16903dfa43 1-479
+eval/client.py
+  e4c18e16903dfa43 1-99
+eval/cases.py
+  e4c18e16903dfa43 1-565
+eval/regrade.py
+  e4c18e16903dfa43 1-82
+eval/rate_limit_check.py
+  e4c18e16903dfa43 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.23",
+  "base_commit_sha": "a285333eac66dc1cd383b5b985401b7b0062cd1b",
+  "prompts": {
+    "e4c18e16903dfa43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd9730b6-0980-4433-8433-9f8e4a44a7c3",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "satvikmittal-oss <satvik.mittal@licious.com>",
+      "messages": [],
+      "total_additions": 1550,
+      "total_deletions": 100,
+      "accepted_lines": 1450,
+      "overriden_lines": 0
+    }
+  }
+}
